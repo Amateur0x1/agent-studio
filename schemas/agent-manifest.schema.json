@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/agent-manifest.schema.json",
+  "title": "Agent Manifest",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "role",
+    "prompts",
+    "skills",
+    "mcpServers",
+    "tools",
+    "exports"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "prompts": {
+      "type": "object",
+      "required": [
+        "system",
+        "identity",
+        "rules"
+      ],
+      "properties": {
+        "system": {
+          "type": "string"
+        },
+        "identity": {
+          "type": "string"
+        },
+        "rules": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mcpServers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exports": {
+      "type": "object",
+      "properties": {
+        "openclaw": {
+          "$ref": "#/$defs/exportTarget"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "exportTarget": {
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "targetPath": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

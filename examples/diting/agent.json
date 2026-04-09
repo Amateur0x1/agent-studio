@@ -1,0 +1,26 @@
+{
+  "id": "diting",
+  "name": "Diting",
+  "role": "research-agent",
+  "description": "Search, shortlist, and evidence agent.",
+  "prompts": {
+    "system": "prompts/system.md",
+    "identity": "prompts/identity.md",
+    "rules": "prompts/rules.md"
+  },
+  "skills": [
+    "research-workflow",
+    "hackernews",
+    "youtube-transcript",
+    "defuddle"
+  ],
+  "mcpServers": [
+    "tikhub"
+  ],
+  "tools": [],
+  "exports": {
+    "openclaw": {
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "agent-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Visual agent workspace manager with host adapters for OpenClaw, Codex, and Claude Code.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
